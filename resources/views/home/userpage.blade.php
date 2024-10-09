@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Afacad Flux', sans-serif;
@@ -57,7 +57,8 @@
       background-image: url('home/images/ggs.jpg');
       background-size: cover;
       background-position: center;
-      padding: 150px 0;
+      padding: 22%;
+      height: 100%;
     }
 
     .hero_area h1 {
@@ -147,68 +148,99 @@
     .footer_section p {
       font-size: 14px;
     }
+    
     .form {
-    width: 25%;
-    margin: 0 auto; /* Centers the form horizontally */
-    text-align: center;
+      width: 25%;
+      margin: 0 auto; /* Centers the form horizontally */
+      text-align: center;
     }
+    
     .scroll-top-btn {
-        display: none; /* Hidden by default */
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 99; /* Make sure it stays on top */
-        width: 50px; /* Adjust the size as needed */
-        height: 50px; /* Adjust the size as needed */
-        cursor: pointer;
-        opacity: 0.7; /* Make it slightly transparent */
-        transition: opacity 0.3s;
+      display: none; /* Hidden by default */
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99; /* Make sure it stays on top */
+      width: 50px; /* Adjust the size as needed */
+      height: 50px; /* Adjust the size as needed */
+      cursor: pointer;
+      opacity: 0.7; /* Make it slightly transparent */
+      transition: opacity 0.3s;
     }
 
     .scroll-top-btn:hover {
-        opacity: 1; /* Fully opaque on hover */
-    }
-    .logo{
-        width: 250px;
-        padding: -100px
+      opacity: 1; /* Fully opaque on hover */
     }
 
+    .logo {
+      width: 250px;
+      padding: -100px;
+    }
 
+    nav ul li a.btn {
+      width: 100px;
+      text-align: center;
+      padding: 10px 0;
+    }
 
+    .btn-primary, .btn-success {
+      height: 40px;
+      line-height: 20px;
+    }
+
+    .common-btn {
+      width: 120px; /* Set fixed width */
+      height: 40px; /* Set fixed height */
+      line-height: 20px; /* Center text vertically */
+      text-align: center;
+      color: white; /* Set text color */
+      background-color: #008000; /* Set the same background color */
+      border: none; /* Remove border */
+      padding: 10px 0; /* Set equal vertical padding */
+      text-decoration: none; /* Remove underline */
+      display: inline-block; /* Ensure block display for proper dimensions */
+      transition: background-color 0.3s; /* Add hover effect */
+    }
+
+    .common-btn:hover {
+      background-color: #005700; /* Darken color on hover */
+    }
   </style>
 </head>
 <body>
 
   <!-- Header Section -->
-  <!-- Header Section -->
-<header class="header_section" id="home">
-  <div class="container">
+  <header class="header_section" id="home">
+    <div class="container">
       <nav class="navbar navbar-expand-lg">
-          <a href="index.html">
-              <img src="logo/logo1T.png" alt="Eventrix Logo" class="logo"/>
-          </a>
-          <div class="collapse navbar-collapse">
-              <ul class="navbar-nav ms-auto">
-                  <li><a href="#home">Home</a></li>
-                  <li><a href="#occasion">Event</a></li>
-                  <li><a href="#about">About</a></li>
-                  <li><a href="#book">Book</a></li>
-                  @if (Route::has('login'))
-                      @auth
-                          <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                          <li><span>Welcome, {{ Auth::user()->name }}!</span></li>
-                          <li><x-app-layout></x-app-layout></li>
-                      @else
-                          <li><a href="{{ route('login') }}" class="btn btn-primary">Log In</a></li>
-                          <li><a href="{{ route('register') }}" class="btn btn-success">Register</a></li>
-                      @endauth
-                  @endif
-              </ul>
-          </div>
+        <a href="index.html">
+          <img src="logo/logo1T.png" alt="Eventrix Logo" class="logo"/>
+        </a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#occasion">Event</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#book">Book</a></li>
+            @if (Route::has('login'))
+              @auth
+                <li><span>Hello, {{ Auth::user()->name }}!</span></li>
+                <li>
+                  <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                  </form>
+                  <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="btn btn-danger common-btn">Log Out</a>
+                </li>
+              @else
+                <li><a href="{{ route('login') }}" class="btn btn-primary common-btn">Log In</a></li>
+                <li><a href="{{ route('register') }}" class="btn btn-success common-btn">Register</a></li>
+              @endauth
+            @endif
+          </ul>
+        </div>
       </nav>
-  </div>
-</header>
-
+    </div>
+  </header>
 
   <!-- Hero Section -->
   <div class="hero_area">
@@ -225,19 +257,19 @@
       </div>
       <div class="row">
         @foreach($events as $event)
-        <div class="col-md-4">
-          <div class="event_card card">
-            <img src="event_img/{{$event->image}}" alt="{{ $event->event_title }}">
-            <div class="card-body">
-              <h5>{{ $event->event_title }}</h5>
-              <p>{{ $event->description }}</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <span>{{ $event->price }}</span>
-                <a href="{{ url('event_details', $event->id) }}" class="btn btn-primary">View</a>
+          <div class="col-md-4">
+            <div class="event_card card">
+              <img src="event_img/{{$event->image}}" alt="{{ $event->event_title }}">
+              <div class="card-body">
+                <h5>{{ $event->event_title }}</h5>
+                <p>{{ $event->description }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span>{{ $event->price }}</span>
+                  <a href="{{ url('event_details', $event->id) }}" class="btn btn-primary">View</a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
         @endforeach
       </div>
     </div>
@@ -248,7 +280,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <img src="images/logo.png" alt="Eventrix">
+          <img src="logo/logo1.png" alt="Eventrix">
         </div>
         <div class="col-md-6">
           <div class="detail-box">
@@ -319,8 +351,6 @@
   </footer>
 
   <img id="scrollTopBtn" class="scroll-top-btn" src="logo/upArrow.png" alt="Scroll to Top" onclick="scrollToTop()" />
-
-
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
