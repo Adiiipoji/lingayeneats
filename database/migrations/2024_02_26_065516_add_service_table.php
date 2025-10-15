@@ -13,11 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('event', function (Blueprint $table) {
+        Schema::create('service', function (Blueprint $table) {
             $table->id();
-            $table->string('event_title')->nullable();
+            $table->string('service_title')->nullable();
             $table->string('image')->nullable();
+            $table->string('location')->nullable();
             $table->longText('description')->nullable();
+            $table->string('time')->nullable();
             $table->string('price')->nullable();
             $table->timestamps();
         });
@@ -30,6 +32,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('event');
+        Schema::dropIfExists('service');
     }
 };

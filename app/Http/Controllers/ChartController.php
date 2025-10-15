@@ -22,13 +22,13 @@ class ChartController extends Controller
         for($i=1; $i < 12; $i++){
             $month = date('F', mktime(0,0,0,$i,1));
             $count = 0;
-            foreach ($user as $item) { 
+            foreach ($user as $item) {
                 if ($item->month == $i) {
                     $count = $item->count;
                     break;
                 }
             }
-            
+
             array_push($labels,$month);
             array_push($data, $count);
         }

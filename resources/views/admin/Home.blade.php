@@ -1,197 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-<style>/* Reset some default styles */
-body, h1, h2, p, ul, li {
-    margin: 0;
-    padding: 0;
-}
 
-/* Apply basic styling to the body */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-}
-
-/* Style the main panel */
-.main-panel {
-    max-width: 800px;
-    margin: 20px auto;
-    background-color: green;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-}
-
-/* Style the content wrapper */
-.content-wrapper {
-    padding: 20px;
-}
-
-/* Center the heading within a div */
-.div_center {
-    text-align: center;
-}
-
-/* Style the heading font size */
-.font_size {
-    font-size: 24px;
-    color: #333;
-}
-
-/* Style the list of booked events */
-ul {
-    list-style: none;
-    padding: 0;
-}
-
-/* Style each booked event item */
-li {
-    border-bottom: 1px solid #ccc;
-    padding: 15px 0;
-}
-
-/* Style the event details */
-h2 {
-    font-size: 18px;
-    color: #333;
-    margin-bottom: 5px;
-}
-
-p {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 5px;
-}
-</style>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Eventrix</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthily</title>
+    <link rel="shortcut icon" type="image/png" href="admin/template/assets/images/favicon.png" />
     <link rel="stylesheet" href="admin/template/assets/vendors/mdi/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="admin/template/assets/vendors/css/vendor.bundle.base.css">
-    <link rel="stylesheet" href="admin/template/assets/vendors/jvectormap/jquery-jvectormap.css">
-    <link rel="stylesheet" href="admin/template/assets/vendors/flag-icon-css/css/flag-icon.min.css">
-    <link rel="stylesheet" href="admin/template/assets/vendors/owl-carousel-2/owl.carousel.min.css">
-    <link rel="stylesheet" href="admin/template/assets/vendors/owl-carousel-2/owl.theme.default.min.css">
-    <link rel="stylesheet" href="admin/template/assets/css/style.css">
-    <link rel="shortcut icon" href="admin/template/assets/images/favicon.png" />
-  </head>
-  <body>
-    <div class="container-scroller">
-      <nav class="sidebar sidebar-offcanvas" id="sidebar">
-        <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
-        <img src="logo/logo1.png" width="150px">
-        </div>
-        <ul class="nav">
-          <li class="nav-item profile">
-            <div class="profile-desc">
-              <div class="profile-pic">
-                <div class="count-indicator">
-                  <img class="img-xs rounded-circle " src="admin/template/assets/images/faces/logoo.jpg" alt="">
-                  <span class="count bg-success"></span>
+    <link rel="stylesheet" href="admin2/src/assets/css/styles.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .adi {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: auto;
+            padding: 20px;
+        }
+
+        .counter {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .counter-item {
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+            padding: 20px;
+            border: 1px solid green;
+            border-radius: 10px;
+            background-color: #e9f5e9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .font_size {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .div_center {
+            text-align: center;
+        }
+
+        .booked-events {
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+
+        .booked-event {
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+
+        .booked-event:last-child {
+            border-bottom: none;
+        }
+
+        .event-title {
+            font-weight: bold;
+        }
+        .user{
+            margin-top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed">
+
+        <!-- Sidebar Start -->
+        <aside class="left-sidebar">
+            <div>
+                <div class="brand-logo d-flex align-items-center justify-content-between">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="logo/logo1.png" width="150px" alt="Healthily Logo" />
+                    </a>
+                    <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+                        <i class="ti ti-x fs-8"></i>
+                    </div>
                 </div>
-                <div class="profile-name">
-                  <h5 class="mb-0 font-weight-normal">Eventrix</h5>
+                <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+                    <ul id="sidebarnav">
+                        <li class="nav-small-cap">
+                            <i class="ti ti-dots nav-small-cap-icon fs-6"></i>
+                            <span class="hide-menu">Events</span>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{{url('/create_event')}}" aria-expanded="false">
+                                <span>
+                                    <i class="mdi mdi-laptop"></i>
+                                </span>
+                                <span class="hide-menu">Add Events</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{{url('/show_event')}}" aria-expanded="false">
+                                <span>
+                                    <i class="mdi mdi-book"></i>
+                                </span>
+                                <span class="hide-menu">Show Events</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{{url('/show_reservation')}}" aria-expanded="false">
+                                <span>
+                                    <i class="mdi mdi-calendar-check"></i>
+                                </span>
+                                <span class="hide-menu">Booked Events</span>
+                            </a>
+                        </li>
+                        <li class="nav-small-cap">
+                            <i class="ti ti-dots nav-small-cap-icon fs-6"></i>
+                            <span class="hide-menu">Admin</span>
+                            <x-app-layout>
+                            </x-app-layout>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <!-- Sidebar End -->
+
+        <!-- Main wrapper -->
+        <div class="body-wrapper">
+            <!-- Header Start -->
+            <header class="app-header">
+                <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+                    <a class="navbar-brand brand-logo-mini" href="index.html"><img src="admin/template/assets/images/logo-mini.svg" alt="logo" /></a>
                 </div>
-              </div>
-              <a href="#" id="profile-dropdown" data-toggle="dropdown"><i class="mdi mdi-dots-vertical"></i></a>
-              <div class="dropdown-menu dropdown-menu-right sidebar-dropdown preview-list" aria-labelledby="profile-dropdown">
-                <a href="#" class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <div class="preview-icon bg-dark rounded-circle">
-                      <i class="mdi mdi-settings text-primary"></i>
+            </header>
+            <!-- Header End -->
+
+            <div class="main-panel">
+                <div class="div_center" style="margin-top: 10%";>
+                    <h2 class="font_size">User Dashboard</h2>
+                </div>
+                <div class="adi">
+                    <div class="counter">
+                        <div class="counter-item">
+                            <h3>Users Registered</h3>
+                            <p id="usersRegistered">0</p>
+                        </div>
+                        <div class="counter-item">
+                            <h3>Booked Events</h3>
+                            <p id="bookedEvents">0</p>
+                        </div>
+                        <div class="counter-item">
+                            <h3>Rejected Events</h3>
+                            <p id="rejectedEvents">0</p>
+                        </div>
+                        <div class="counter-item">
+                            <h3>Upcoming Events</h3>
+                            <p id="upcomingEvents">0</p>
+                        </div>
                     </div>
-                  </div>
-                  <div class="preview-item-content">
-                    <p class="preview-subject ellipsis mb-1 text-small">Account settings</p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <div class="preview-icon bg-dark rounded-circle">
-                      <i class="mdi mdi-onepassword  text-info"></i>
-                    </div>
-                  </div>
-                  <div class="preview-item-content">
-                    <p class="preview-subject ellipsis mb-1 text-small">Change Password</p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <div class="preview-icon bg-dark rounded-circle">
-                      <i class="mdi mdi-calendar-today text-success"></i>
-                    </div>
-                  </div>
-                  <div class="preview-item-content">
-                    <p class="preview-subject ellipsis mb-1 text-small">To-do list</p>
-                  </div>
-                </a>
-              </div>
+                </div>
+                <script>
+                    // Function to fetch actual data from your server
+                    async function fetchData() {
+                        try {
+                            const response = await fetch('/api/reservations'); // Adjust this URL to your API
+                            const data = await response.json();
+
+                            // Update counters
+                            document.getElementById('usersRegistered').innerText = data.usersRegistered;
+                            document.getElementById('bookedEvents').innerText = data.bookedEvents;
+                            document.getElementById('rejectedEvents').innerText = data.rejectedEvents;
+                            document.getElementById('upcomingEvents').innerText = data.upcomingEvents;
+
+                            // Populate booked events
+                            const bookedEventsContainer = document.getElementById('bookedEventsDetails');
+                            bookedEventsContainer.innerHTML = ""; // Clear previous content
+
+                            data.bookedEventsDetails.forEach(event => {
+                                const eventDiv = document.createElement('div');
+                                eventDiv.classList.add('booked-event');
+                                eventDiv.innerHTML = <span class="event-title">${event.title}</span> - ${event.date} - Status: ${event.status};
+                                bookedEventsContainer.appendChild(eventDiv);
+                            });
+                        } catch (error) {
+                            console.error('Error fetching data:', error);
+                        }
+                    }
+
+                    // Call the fetchData function on page load
+                    fetchData();
+                </script>
             </div>
-          </li>
-          <li class="nav-item nav-category">
-            <span class="nav-link">Navigation</span>
-          </li>
-          <li class="nav-item menu-items">
-            <a class="nav-link" href="">
-              <span class="menu-icon">
-                <i class="mdi mdi-speedometer"></i>
-              </span>
-              <span class="menu-title"><a href="{{url('graph')}}">Dashboard</a></span>
-            </a>
-          </li>
-          <li class="nav-item menu-items">
-            <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
-              <span class="menu-icon">
-                <i class="mdi mdi-laptop"></i>
-              </span>
-              <span class="menu-title">Events</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="ui-basic">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="{{url('/create_event')}}">Add Events</a></li>
-                <li class="nav-item"> <a class="nav-link" href="{{url('/show_event')}}">Show Events</a></li>
-                <li class="nav-item"> <a class="nav-link" href="{{url('/show_reservation')}}">Booked Events</a></li>
-              </ul>
-            </div>
-          </li>
-      </nav>
-      <div class="container-fluid page-body-wrapper">
-        <nav class="navbar p-0 fixed-top d-flex flex-row">
-          <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
-            <a class="navbar-brand brand-logo-mini" href="index.html"><img src="admin/template/assets/images/logo-mini.svg" alt="logo" /></a>
-          </div>
-          <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
-            <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
-              <span class="mdi mdi-menu"></span>
-            </button>
-            <li>
-                  <x-app-layout>
-                  </x-app-layout>
-                </li>
-          </div>
-        </nav>
-          <div class="main-panel">
-          <div class="content-wrapper">
-            
         </div>
-      </div>
-    </div>
-    <script src="admin/template/assets/vendors/js/vendor.bundle.base.js"></script>
-    <script src="admin/template/assets/vendors/chart.js/Chart.min.js"></script>
-    <script src="admin/template/assets/vendors/progressbar.js/progressbar.min.js"></script>
-    <script src="admin/template/assets/vendors/jvectormap/jquery-jvectormap.min.js"></script>
-    <script src="admin/template/assets/vendors/jvectormap/jquery-jvectormap-world-mill-en.js"></script>
-    <script src="admin/template/assets/vendors/owl-carousel-2/owl.carousel.min.js"></script>
-    <script src="admin/template/assets/js/off-canvas.js"></script>
-    <script src="admin/template/assets/js/hoverable-collapse.js"></script>
-    <script src="admin/template/assets/js/misc.js"></script>
-    <script src="admin/template/assets/js/settings.js"></script>
-    <script src="admin/template/assets/js/todolist.js"></script>
-    <script src="admin/template/assets/js/dashboard.js"></script>
-  </body>
+
+        <script src="admin/template/assets/vendors/js/vendor.bundle.base.js"></script>
+        <script src="admin/template/assets/js/off-canvas.js"></script>
+        <script src="admin/template/assets/js/hoverable-collapse.js"></script>
+        <script src="admin/template/assets/js/misc.js"></script>
+        <script src="admin/template/assets/js/settings.js"></script>
+        <script src="admin/template/assets/js/todolist.js"></script>
+    </body>
+
 </html>

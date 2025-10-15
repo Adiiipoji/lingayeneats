@@ -9,16 +9,18 @@ class reservation extends Model
 {
     use HasFactory;
 
+    protected $table = 'reservations'; // Ensure this matches your database table
     protected $fillable = [
-        'event_id',
-        'name',
-        'email',
-        'phone',
-        'start_date',
-        'end_date'
+        'user_id', 'service_id', 'name', 'email', 'phone', 'date', 'time', 'status',
     ];
-    
-    public function event(){
-        return $this->hasOne('App\Models\Event', 'id', 'event_id');
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class, 'service_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

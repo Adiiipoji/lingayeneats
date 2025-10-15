@@ -5,10 +5,6 @@
         </x-slot>
 
         <x-validation-errors class="mb-4" />
-        <div class="text-center mb-4">
-            <h2 class="text-2xl font-semibold text-gray-800">{{__('Eventrix')}}</h2>
-            <p></p>
-        </div>
 
         <form method="POST" action="{{ route('register') }}">
             @csrf
@@ -21,16 +17,6 @@
             <div class="mt-4">
                 <x-label for="email" value="{{ __('Email') }}" />
                 <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            </div>
-
-            <div class="mt-4">
-                <x-label for="phone" value="{{ __('Phone') }}" />
-                <x-input id="phone" class="block mt-1 w-full" type="number" name="phone" :value="old('phone')" required autocomplete="number" />
-            </div>
-
-            <div class="mt-4">
-                <x-label for="address" value="{{ __('Address') }}" />
-                <x-input id="address" class="block mt-1 w-full" type="text" name="address" :value="old('address')" required autocomplete="text" />
             </div>
 
             <div class="mt-4">

@@ -5,16 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Event extends Model
+class service extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'event_title',
+        'service_title',
         'image',
         'description',
         'price',
     ];
 
-    protected $table = 'event';
+    protected $table = 'service';
 }
